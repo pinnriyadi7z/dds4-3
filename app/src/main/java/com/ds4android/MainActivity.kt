@@ -118,7 +118,7 @@ fun App() {
     }
 }
 
-fun controllers(): List<InputDevice> = InputDevice.getDeviceIds().mapNotNull { InputDevice.getDevice(it) }
+fun controllers(): List<InputDevice> = InputDevice.getDeviceIds().tolist().mapNotNull { InputDevice.getDevice(it) }
     .filter { it.sources and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD || it.sources and InputDevice.SOURCE_JOYSTICK == InputDevice.SOURCE_JOYSTICK }
 
 fun kind(d: InputDevice) = if (d.vendorId == 0x054C) when (d.productId) {
